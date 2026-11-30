@@ -14,5 +14,11 @@ if [ "$1" = "add" ]; then
             echo "$3 @ $2 (due $4)"
         fi
     fi
+elif [ "$1" = "list" ]; then
+    if [ $(wc -l < "apps.txt" ) -eq 0 ]; then
+        echo "there are 0 applications in the file"
+    else
+        grep -n "" "apps.txt" | sort -t'|' -k3
+    fi
 fi
 
