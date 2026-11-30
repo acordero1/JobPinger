@@ -36,6 +36,33 @@ elif [ "$1" = "update" ]; then
             
         fi
     fi
+elif [ "$1" = "due" ]; then
+    # makes sure user is actually using commands correctly
+    if [ $# -ne 2 ]; then
+        echo "INCORRECT USAGE!!! should be [./main.sh due [days]]"
+    else
+        i=1
+        while [ $i -le $(wc -l < "apps.txt") ]; do
+            # i calculate time until application is due
+            line=$(sed -n "${i}p" "apps.txt")
+            deadline=$(echo "$line" | awk -F'|' '{print $3}')
+
+            # time differential in seconds because easier that way in bash
+            sec_deadline=$(date -j -f "%Y-%m-%d %H:%M" "$deadline 23:59" +%s)
+            sec_now=$(date +%s)
+            until_due=$((sec_deadline - sec_now))
+
+            days=$((until_due / (60*60*24)))
+            hours=$((until_due % (60*60*24) / (60*60)))
+            minutes=$((until_due % (60*60) / 60))
+            # the actual filter
+            if [ $days -le $2 ]; then
+                echo "$line (${days}d${hours}h${minutes}m remaining)"
+            fi
+            i=$((i + 1))
+        done
+
+    fi
 
 fi
 
