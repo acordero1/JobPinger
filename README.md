@@ -15,7 +15,7 @@ Essentially, JobPinger has five main commands that it runs. These commands allow
 ## Tech Stack
 
 - **Language:** Bash.
-- **Tools:** grep, sort, awk, cron (for running the deadline check every day), date, curl, case (for the actual script), etc.
+- **Tools:** grep, sort, awk, cron (for running the deadline check every day); WILL EXPLAIN!!, date, curl, case (for the actual script), etc.
 - **Data storage:** txt file.
 - **External tools:** ntfy for push notifications.
 
