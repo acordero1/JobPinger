@@ -63,6 +63,19 @@ elif [ "$1" = "due" ]; then
         done
 
     fi
+elif [ "$1" = "notify" ]; then
+    # makes sure user is actually using commands correctly
+    if [ $# -ne 2 ]; then
+        echo "INCORRECT USAGE!!! should be [./main.sh notify [days]]"
+    else
+        if [ "$(./main.sh due $2)" = "" ]; then
+            echo "no notif sent, since nothing due  in next $2 days"
+        else
+            # link nfty subscription to this script
+            curl -d "$(./main.sh due $2)" "ntfy.sh/$(cat "link.txt")"
+            echo "sent"
+        fi
+    fi
 
 fi
 
