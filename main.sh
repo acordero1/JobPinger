@@ -68,12 +68,22 @@ elif [ "$1" = "notify" ]; then
     if [ $# -ne 2 ]; then
         echo "INCORRECT USAGE!!! should be [./main.sh notify [days]]"
     else
-        if [ "$(./main.sh due $2)" = "" ]; then
-            echo "no notif sent, since nothing due  in next $2 days"
+        # test case: missing subscribed topic
+        if [ "$(cat "link.txt")" = "" ]; then
+            echo "TOPIC NOT FOUND!!! subscribe to a topic in ntfy app and paste the NAME in link.txt (ntfy.sh/NAME)"
         else
-            # link nfty subscription to this script
-            curl -d "$(./main.sh due $2)" "ntfy.sh/$(cat "link.txt")"
-            echo "sent"
+            # test case: nothing to ping for
+            if [ "$(./main.sh due $2)" = "" ]; then
+                echo "no notif sent, since nothing due  in next $2 days"
+            else
+                # link nfty subscription to this script
+                if curl -s -d "$(./main.sh due $2)" "ntfy.sh/$(cat "link.txt")"; then
+                    echo "boom"
+                # test case: if sending fails for whatever reason, like wifi outage or something
+                else
+                    echo "DID NOT SEND!!! error"
+                fi
+            fi
         fi
     fi
 
