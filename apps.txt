@@ -1,8 +1,2 @@
-Roblox|SWE Intern|2019-04-24|now applied
-Roblox|SWE Intern|2019-04-26|researched
-Roblox|SWE Intern|2019-04-29|researched
-Roblox|SWE Intern|2020-04-29|researched
-Roblox|Swe Intern|2026-12-01|researched
-Roblox|Swe Intern|2026-12-02|researched
-Roblox|Swe Intern|2026-12-03|researched
-SIG|Quant Dev|2026-12-01|researched
+SIG|Quant Trader|2026-12-02|researched
+Optiver|SWE|2026-12-03|applied
