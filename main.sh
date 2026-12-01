@@ -79,8 +79,7 @@ elif [ "$1" = "notify" ]; then
             else
                 # [CHECK] checking the curl itself is an error check in the case of things like one's network falling off. also hides curl's output in terminal because it is not visually appealing (e.g. ugly)
                 if curl -s -o /dev/null -d "$(./main.sh due $2)" "ntfy.sh/$(cat "link.txt")"; then
-                    echo "boom"
-                # test case: if sending fails for whatever reason, like wifi outage or something
+                    echo "boom, sent successfully"
                 else
                     echo "DID NOT SEND!!! error"
                 fi
